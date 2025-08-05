@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= product._id ? 'Edit' : 'Add' %> Product</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #f5f7fa;
+      color: #2c3e50;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+      justify-content: center;
+    }
+    nav a {
+      background-color: #007bff;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      min-width: 110px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,123,255,0.3);
+    }
+    nav a:hover,
+    nav a:focus {
+      background-color: #0056b3;
+      box-shadow: 0 4px 12px rgba(0,86,179,0.5);
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 25px;
+      color: #34495e;
+    }
+    form {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      max-width: 100%;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+      color: #34495e;
+      margin-top: 15px;
+    }
+    input[type="text"],
+    select,
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus,
+    input[type="file"]:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 25px;
+    }
+    button:hover,
+    button:focus {
+      background-color: #0056b3;
+    }
+    p a {
+      background-color: #6c757d;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+      margin-top: 20px;
+    }
+    p a:hover,
+    p a:focus {
+      background-color: #5a6268;
+    }
+    img.image-thumb {
+      max-width: 80px;
+      max-height: 80px;
+      object-fit: contain;
+      margin-top: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    @media (max-width: 480px) {
+      nav a {
+        min-width: 100%;
+      }
+      button,
+      p a {
+        width: 100%;
+        margin: 0 0 15px 0;
+        text-align: center;
+      }
+      button {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/categories">Categories</a>
+    <a href="/admin/products">Products</a>
+    <a href="/">Customer View</a>
+  </nav>
+
+  <h1><%= product._id ? 'Edit' : 'Add' %> Product</h1>
+
+  <form action="<%= formAction %>" method="POST" enctype="multipart/form-data">
+    <label for="name">Product Name</label>
+    <input type="text" id="name" name="name" value="<%= product.name || '' %>" required placeholder="Enter product name" />
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" required placeholder="Enter product description"><%= product.description || '' %></textarea>
+
+    <label for="category">Category</label>
+    <select id="category" name="category" required>
+      <option value="">-- Select Category --</option>
+      <% categories.forEach(cat => { %>
+        <option value="<%= cat._id %>" <%= product.category && product.category.toString() === cat._id.toString() ? 'selected' : '' %>><%= cat.name %></option>
+      <% }) %>
+    </select>
+
+    <label for="image">Image</label>
+    <input type="file" id="image" name="image" />
+    <% if (product.image) { %>
+      <p>Current Image:</p>
+      <img src="/uploads/<%= product.image %>" alt="<%= product.name %>" class="image-thumb" />
+    <% } %>
+
+    <button type="submit"><%= product._id ? 'Update' : 'Add' %></button>
+  </form>
+
+  <p><a href="/admin/products">Back to Products</a></p>
+
+</body>
+</html>

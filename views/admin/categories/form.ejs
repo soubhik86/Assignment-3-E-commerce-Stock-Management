@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= category._id ? 'Edit' : 'Add' %> Category</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #f5f7fa;
+      color: #2c3e50;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+      justify-content: center;
+    }
+    nav a {
+      background-color: #007bff;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      min-width: 110px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,123,255,0.3);
+    }
+    nav a:hover,
+    nav a:focus {
+      background-color: #0056b3;
+      box-shadow: 0 4px 12px rgba(0,86,179,0.5);
+    }
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 25px;
+      color: #34495e;
+    }
+    form {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      max-width: 100%;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+      color: #34495e;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-right: 15px;
+    }
+    button:hover,
+    button:focus {
+      background-color: #0056b3;
+    }
+    p a {
+      background-color: #6c757d;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+    p a:hover,
+    p a:focus {
+      background-color: #5a6268;
+    }
+    @media (max-width: 480px) {
+      nav a {
+        min-width: 100%;
+      }
+      button,
+      p a {
+        width: 100%;
+        margin: 0 0 15px 0;
+        text-align: center;
+      }
+      button {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/admin">Dashboard</a>
+    <a href="/admin/categories">Categories</a>
+    <a href="/admin/products">Products</a>
+    <a href="/">Customer View</a>
+  </nav>
+
+  <h1><%= category._id ? 'Edit' : 'Add' %> Category</h1>
+
+  <form action="<%= formAction %>" method="POST">
+    <label for="name">Category Name</label>
+    <input type="text" id="name" name="name" value="<%= category.name || '' %>" required placeholder="Enter category name" />
+    <button type="submit"><%= category._id ? 'Update' : 'Add' %></button>
+  </form>
+
+  <p><a href="/admin/categories">Back to Categories</a></p>
+
+</body>
+</html>

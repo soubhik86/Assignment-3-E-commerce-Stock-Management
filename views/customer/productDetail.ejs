@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= product.name %></title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 20px auto; background: #fefefe; color: #333; padding: 20px; }
+    a { color: #0d6efd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; margin-bottom: 20px; object-fit: contain; }
+    h1 { margin-bottom: 15px; }
+    p { font-size: 1rem; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <a href="/">← Back to Products</a>
+  <h1><%= product.name %></h1>
+
+  <% if (product.image) { %>
+    <img src="/uploads/<%= product.image %>" alt="<%= product.name %>" />
+  <% } %>
+
+  <p><%= product.description %></p>
+  <p><strong>Category:</strong> <%= product.category ? product.category.name : 'N/A' %></p>
+</body>
+</html>
